@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "date": "2026-11-28",
+      "category": "festival",
+      "title_en": "Margasira Pournami Jatara arrangements",
+      "title_te": "మార్గశిర పౌర్ణమి జాతర ఏర్పాట్లు",
+      "description_en": "The Sri Nukalamma Ammavari Jatara will be held for 5 days around Margasira Pournami. Volunteers for queue management, drinking water and sanitation can give their names at the Panchayat office. (Sample notice — admin to confirm details.)",
+      "description_te": "మార్గశిర పౌర్ణమి సందర్భంగా శ్రీ నూకాలమ్మ అమ్మవారి జాతర 5 రోజుల పాటు జరుగుతుంది. క్యూ నిర్వహణ, తాగునీరు, పారిశుధ్య సేవలకు స్వచ్ఛంద సేవకులు పంచాయతీ కార్యాలయంలో పేర్లు నమోదు చేసుకోవచ్చు. (నమూనా ప్రకటన — వివరాలను నిర్వాహకులు నిర్ధారించాలి.)",
+      "image": "/public/images/nukalamma-temple.jpg",
+      "link": ""
+    },
+    {
+      "date": "2026-11-20",
+      "category": "scheme",
+      "title_en": "NTR Bharosa pension & voter list verification",
+      "title_te": "ఎన్టీఆర్ భరోసా పింఛన్ & ఓటర్ల జాబితా పరిశీలన",
+      "description_en": "Village secretariat staff will verify NTR Bharosa pension beneficiaries and the electoral roll door-to-door. Please keep your Aadhaar and voter ID ready. Report missing or wrong entries to the ward volunteer or BLO. (Sample notice — admin to confirm dates.)",
+      "description_te": "గ్రామ సచివాలయ సిబ్బంది ఇంటింటికీ వచ్చి ఎన్టీఆర్ భరోసా పింఛన్ లబ్ధిదారులను మరియు ఓటర్ల జాబితాను పరిశీలిస్తారు. దయచేసి ఆధార్ మరియు ఓటరు గుర్తింపు కార్డు సిద్ధంగా ఉంచుకోండి. పేరు లేకపోయినా, తప్పుగా ఉన్నా వార్డు సిబ్బంది లేదా బీఎల్‌ఓ కు తెలియజేయండి. (నమూనా ప్రకటన — తేదీలను నిర్వాహకులు నిర్ధారించాలి.)",
+      "image": "",
+      "link": ""
+    },
+    {
+      "date": "2026-11-10",
+      "category": "infrastructure",
+      "title_en": "Rural road & drainage maintenance notice",
+      "title_te": "గ్రామీణ రహదారి & డ్రైనేజీ మరమ్మతుల ప్రకటన",
+      "description_en": "Road patching and drainage desilting works are planned in the village under APCRDA/Panchayat funds. Residents are requested to keep drains free of waste and cooperate with the work crews. (Sample notice — admin to confirm.)",
+      "description_te": "ఏపీసీఆర్‌డీఏ/పంచాయతీ నిధులతో గ్రామంలో రహదారి మరమ్మతులు మరియు డ్రైనేజీ పూడికతీత పనులు చేపట్టనున్నారు. కాలువల్లో చెత్త వేయవద్దని, పనులకు సహకరించాలని గ్రామస్తులను కోరుతున్నాము. (నమూనా ప్రకటన — నిర్వాహకులు నిర్ధారించాలి.)",
+      "image": "",
+      "link": ""
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Original full-size photos (compressed copies live in public/images)
+Photos/
+node_modules/
+.DS_Store
+Thumbs.db
+.env*
+.vercel/
+.netlify/
+.wrangler/
+.claude/

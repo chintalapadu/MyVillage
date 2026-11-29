@@ -1,0 +1,176 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Admins edit these forms at https://app.pagescms.org (GitHub login, invited collaborators only).
+# Every text field comes in an English (_en) and Telugu (_te) pair.
+
+media:
+  input: public/images
+  output: /public/images
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  # ---------------------------------------------------------------- Updates
+  - name: updates
+    label: "Latest Updates / తాజా సమాచారం"
+    type: file
+    path: data/updates.json
+    format: json
+    fields:
+      - name: items
+        label: "Notices / ప్రకటనలు"
+        type: object
+        list: true
+        fields:
+          - { name: date, label: "Date / తేదీ", type: date, required: true, options: { format: yyyy-MM-dd } }
+          - name: category
+            label: "Category / విభాగం"
+            type: select
+            required: true
+            default: notice
+            options:
+              values:
+                - { value: notice, label: "Notice / ప్రకటన" }
+                - { value: scheme, label: "Govt. Scheme / ప్రభుత్వ పథకం" }
+                - { value: festival, label: "Festival / పండుగ" }
+                - { value: meeting, label: "Meeting / సమావేశం" }
+                - { value: infrastructure, label: "Infrastructure / మౌలిక సదుపాయాలు" }
+          - { name: title_en, label: "Title (English)", type: string, required: true, pattern: { regex: "^[^<>]*$", message: "< and > are not allowed" } }
+          - { name: title_te, label: "శీర్షిక (తెలుగు)", type: string, required: true, pattern: { regex: "^[^<>]*$", message: "< మరియు > అనుమతించబడవు" } }
+          - { name: description_en, label: "Description (English)", type: text }
+          - { name: description_te, label: "వివరణ (తెలుగు)", type: text }
+          - { name: image, label: "Photo / ఫోటో (optional)", type: image }
+          - { name: link, label: "Link (optional, https:// only)", type: string, pattern: { regex: "^(https://.*)?$", message: "Must start with https://" } }
+
+  # ----------------------------------------------------------------- Events
+  - name: events
+    label: "Events / కార్యక్రమాలు"
+    type: file
+    path: data/events.json
+    format: json
+    fields:
+      - name: items
+        label: "Events / కార్యక్రమాలు"
+        type: object
+        list: true
+        fields:
+          - { name: date, label: "Start date / ప్రారంభ తేదీ", type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: end_date, label: "End date / ముగింపు తేదీ (optional)", type: date, options: { format: yyyy-MM-dd } }
+          - { name: title_en, label: "Title (English)", type: string, required: true, pattern: { regex: "^[^<>]*$", message: "< and > are not allowed" } }
+          - { name: title_te, label: "శీర్షిక (తెలుగు)", type: string, required: true, pattern: { regex: "^[^<>]*$", message: "< మరియు > అనుమతించబడవు" } }
+          - { name: description_en, label: "Description (English)", type: text }
+          - { name: description_te, label: "వివరణ (తెలుగు)", type: text }
+          - { name: venue_en, label: "Venue (English)", type: string }
+          - { name: venue_te, label: "వేదిక (తెలుగు)", type: string }
+          - { name: image, label: "Photo / ఫోటో (optional)", type: image }
+          - name: schedule
+            label: "Day-wise schedule / రోజువారీ కార్యక్రమాలు (optional)"
+            type: object
+            list: true
+            fields:
+              - { name: day_en, label: "Day (English)", type: string }
+              - { name: day_te, label: "రోజు (తెలుగు)", type: string }
+              - { name: text_en, label: "Programme (English)", type: string }
+              - { name: text_te, label: "కార్యక్రమం (తెలుగు)", type: string }
+
+  # -------------------------------------------------------------- Site info
+  - name: site-info
+    label: "Village Info / గ్రామ సమాచారం"
+    type: file
+    path: data/site-info.json
+    format: json
+    fields:
+      - name: village
+        label: "Village / గ్రామం"
+        type: object
+        fields:
+          - { name: name_en, label: "Name (English)", type: string, required: true }
+          - { name: name_te, label: "పేరు (తెలుగు)", type: string, required: true }
+          - { name: tagline_en, label: "Tagline (English)", type: text }
+          - { name: tagline_te, label: "ఉపశీర్షిక (తెలుగు)", type: text }
+
+      - name: history
+        label: "History / చరిత్ర"
+        type: object
+        list: true
+        fields:
+          - { name: era_en, label: "Era / year (English)", type: string }
+          - { name: era_te, label: "కాలం / సంవత్సరం (తెలుగు)", type: string }
+          - { name: title_en, label: "Title (English)", type: string, required: true }
+          - { name: title_te, label: "శీర్షిక (తెలుగు)", type: string, required: true }
+          - { name: description_en, label: "Description (English)", type: text }
+          - { name: description_te, label: "వివరణ (తెలుగు)", type: text }
+          - { name: image, label: "Photo / ఫోటో (optional)", type: image }
+
+      - name: demographics
+        label: "Size, Population & Voters / విస్తీర్ణం, జనాభా & ఓటర్లు"
+        type: object
+        fields:
+          - name: stats
+            label: "Statistics / గణాంకాలు"
+            type: object
+            list: true
+            fields:
+              - { name: label_en, label: "Label (English)", type: string, required: true }
+              - { name: label_te, label: "పేరు (తెలుగు)", type: string, required: true }
+              - { name: value_en, label: "Value (English)", type: string, required: true }
+              - { name: value_te, label: "విలువ (తెలుగు)", type: string }
+              - { name: highlight, label: "Show at top of page / పైభాగంలో చూపించు", type: boolean }
+          - name: voters
+            label: "Voters (latest electoral roll) / ఓటర్లు (తాజా జాబితా)"
+            type: object
+            fields:
+              - { name: total, label: "Total voters / మొత్తం ఓటర్లు", type: string }
+              - { name: male, label: "Male voters / పురుష ఓటర్లు", type: string }
+              - { name: female, label: "Female voters / మహిళా ఓటర్లు", type: string }
+              - { name: wards, label: "Number of wards / వార్డుల సంఖ్య", type: string }
+              - { name: polling_stations, label: "Polling stations / పోలింగ్ కేంద్రాలు", type: string }
+              - { name: roll_updated, label: "Roll date / జాబితా తేదీ", type: date, options: { format: yyyy-MM-dd } }
+          - { name: note_en, label: "Note (English)", type: text }
+          - { name: note_te, label: "గమనిక (తెలుగు)", type: text }
+
+      - name: location
+        label: "Location / ఉనికి"
+        type: object
+        fields:
+          - { name: lat, label: "Latitude (map)", type: string, required: true, pattern: { regex: "^-?\\d{1,2}(\\.\\d+)?$", message: "Number like 16.729833" } }
+          - { name: lng, label: "Longitude (map)", type: string, required: true, pattern: { regex: "^-?\\d{1,3}(\\.\\d+)?$", message: "Number like 80.255942" } }
+          - name: facts
+            label: "Details / వివరాలు"
+            type: object
+            list: true
+            fields:
+              - { name: label_en, label: "Label (English)", type: string, required: true }
+              - { name: label_te, label: "పేరు (తెలుగు)", type: string, required: true }
+              - { name: value_en, label: "Value (English)", type: string, required: true }
+              - { name: value_te, label: "విలువ (తెలుగు)", type: string }
+          - name: landmarks
+            label: "Nearby places / సమీప ప్రదేశాలు"
+            type: object
+            list: true
+            fields:
+              - { name: name_en, label: "Name (English)", type: string, required: true }
+              - { name: name_te, label: "పేరు (తెలుగు)", type: string, required: true }
+              - { name: distance, label: "Distance (e.g. 7 km)", type: string }
+
+      - name: facilities
+        label: "Facilities / సౌకర్యాలు"
+        type: object
+        list: true
+        fields:
+          - name: category
+            label: "Category / విభాగం"
+            type: select
+            required: true
+            options:
+              values:
+                - { value: education, label: "Education / విద్య" }
+                - { value: temple, label: "Temple / దేవాలయం" }
+                - { value: health, label: "Health / ఆరోగ్యం" }
+                - { value: transport, label: "Transport / రవాణా" }
+                - { value: water, label: "Water / నీరు" }
+                - { value: civic, label: "Civic / పౌర సేవలు" }
+          - { name: title_en, label: "Name (English)", type: string, required: true }
+          - { name: title_te, label: "పేరు (తెలుగు)", type: string, required: true }
+          - { name: description_en, label: "Description (English)", type: text }
+          - { name: description_te, label: "వివరణ (తెలుగు)", type: text }
+          - { name: image, label: "Photo / ఫోటో (optional)", type: image }
+          - { name: map_url, label: "Google Maps link (https://)", type: string, pattern: { regex: "^(https://.*)?$", message: "Must start with https://" } }

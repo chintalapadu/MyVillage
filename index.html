@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>చింతలపాడు | Chintalapadu Village Portal</title>
+  <meta name="description" content="Official community portal of Chintalapadu village (PIN 521183), Chandarlapadu Mandal, NTR District, Andhra Pradesh. చింతలపాడు గ్రామ సమాచార పోర్టల్.">
+  <meta name="theme-color" content="#14532d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/sanitizer.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">ప్రధాన విషయానికి వెళ్ళండి</a>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#top" id="top">
+        <span class="brand-mark" aria-hidden="true">🌳</span>
+        <span>
+          <span class="brand-name" data-i18n="brand">చింతలపాడు</span>
+          <span class="brand-sub" data-i18n="brandSub">గ్రామ సమాచార పోర్టల్ · 521183</span>
+        </span>
+      </a>
+
+      <div class="lang-toggle" role="group" aria-label="Language / భాష">
+        <button type="button" class="lang-btn" data-lang="te" aria-pressed="true">తెలుగు</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      </div>
+
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+        <span aria-hidden="true">☰</span><span class="sr-only" data-i18n="menu">మెనూ</span>
+      </button>
+    </div>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <div class="container">
+        <ul>
+          <li><a href="#history" data-i18n="nav_history">చరిత్ర</a></li>
+          <li><a href="#demographics" data-i18n="nav_demographics">విస్తీర్ణం & ఓటర్లు</a></li>
+          <li><a href="#location" data-i18n="nav_location">ఉనికి</a></li>
+          <li><a href="#updates" data-i18n="nav_updates">తాజా సమాచారం</a></li>
+          <li><a href="#events" data-i18n="nav_events">కార్యక్రమాలు</a></li>
+          <li><a href="#facilities" data-i18n="nav_facilities">సౌకర్యాలు</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1 id="hero-title">చింతలపాడు</h1>
+        <p id="hero-tagline" class="hero-tagline"></p>
+        <ul id="hero-stats" class="hero-stats" aria-label="Quick facts"></ul>
+      </div>
+    </section>
+
+    <p id="load-error" class="container notice-error" hidden data-i18n="loadError">సమాచారం లోడ్ కాలేదు. దయచేసి పేజీని రిఫ్రెష్ చేయండి.</p>
+
+    <section id="updates" class="section">
+      <div class="container">
+        <h2 data-i18n="sec_updates">తాజా సమాచారం</h2>
+        <div id="updates-list" class="card-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="events" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="sec_events">కార్యక్రమాలు</h2>
+        <div id="events-list" class="card-list"></div>
+      </div>
+    </section>
+
+    <section id="history" class="section">
+      <div class="container">
+        <h2 data-i18n="sec_history">చరిత్ర</h2>
+        <ol id="history-list" class="timeline"></ol>
+      </div>
+    </section>
+
+    <section id="demographics" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="sec_demographics">గ్రామ విస్తీర్ణం & ఓటర్లు</h2>
+        <div id="stats-grid" class="stats-grid"></div>
+        <h3 data-i18n="voters">ఓటర్ల సమాచారం</h3>
+        <div id="voters-box" class="voters-box"></div>
+        <p id="demo-note" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="location" class="section">
+      <div class="container">
+        <h2 data-i18n="sec_location">ఉనికి / ప్రదేశం</h2>
+        <div class="location-grid">
+          <dl id="location-list" class="facts"></dl>
+          <div class="map-wrap">
+            <iframe id="map-frame" title="Chintalapadu map" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=16.729833,80.255942&amp;z=14&amp;output=embed"></iframe>
+          </div>
+        </div>
+        <h3 data-i18n="landmarks">సమీప ప్రదేశాలు</h3>
+        <ul id="landmarks-list" class="chips"></ul>
+      </div>
+    </section>
+
+    <section id="facilities" class="section section-alt">
+      <div class="container">
+        <h2 data-i18n="sec_facilities">సౌకర్యాలు</h2>
+        <div id="facility-filters" class="filters" role="group"></div>
+        <div id="facilities-list" class="card-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p data-i18n="footer">చింతలపాడు గ్రామ పంచాయతీ · చందర్లపాడు మండలం · ఎన్టీఆర్ జిల్లా · ఆంధ్రప్రదేశ్</p>
+      <p class="muted" data-i18n="footerNote">ఈ సమాచారం గ్రామ నిర్వాహకులచే నిర్వహించబడుతుంది.</p>
+    </div>
+  </footer>
+</body>
+</html>

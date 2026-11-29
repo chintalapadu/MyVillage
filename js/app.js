@@ -1,0 +1,373 @@
+/*
+ * app.js — loads bilingual JSON content, renders it safely, and switches
+ * between Telugu (te) and English (en) instantly without reloading.
+ * All CMS text is inserted with textContent (via Sanitizer) — never innerHTML.
+ */
+(function () {
+  'use strict';
+
+  var S = window.Sanitizer;
+  var el = S.el;
+  var STORAGE_KEY = 'lang';
+  var LANGS = ['te', 'en'];
+
+  /* ---------- Static UI labels ---------- */
+  var I18N = {
+    te: {
+      skip: 'ప్రధాన విషయానికి వెళ్ళండి', brand: 'చింతలపాడు', brandSub: 'గ్రామ సమాచార పోర్టల్ · 521183', menu: 'మెనూ',
+      nav_history: 'చరిత్ర', nav_demographics: 'విస్తీర్ణం & ఓటర్లు', nav_location: 'ఉనికి', nav_updates: 'తాజా సమాచారం',
+      nav_events: 'కార్యక్రమాలు', nav_facilities: 'సౌకర్యాలు',
+      sec_history: 'చరిత్ర', sec_demographics: 'గ్రామ విస్తీర్ణం & ఓటర్లు', sec_location: 'ఉనికి / ప్రదేశం',
+      sec_updates: 'తాజా సమాచారం', sec_events: 'కార్యక్రమాలు', sec_facilities: 'సౌకర్యాలు',
+      voters: 'ఓటర్ల సమాచారం', landmarks: 'సమీప ప్రదేశాలు', loadError: 'సమాచారం లోడ్ కాలేదు. దయచేసి పేజీని రిఫ్రెష్ చేయండి.',
+      footer: 'చింతలపాడు గ్రామ పంచాయతీ · చందర్లపాడు మండలం · ఎన్టీఆర్ జిల్లా · ఆంధ్రప్రదేశ్',
+      footerNote: 'ఈ సమాచారం గ్రామ నిర్వాహకులచే నిర్వహించబడుతుంది.',
+      empty: 'ప్రస్తుతం సమాచారం లేదు.', all: 'అన్నీ', viewMap: 'గూగుల్ మ్యాప్స్‌లో చూడండి', moreInfo: 'మరింత సమాచారం',
+      venue: 'వేదిక', schedule: 'కార్యక్రమ వివరాలు', upcoming: 'రాబోయే', past: 'ముగిసింది',
+      v_total: 'మొత్తం ఓటర్లు', v_male: 'పురుష ఓటర్లు', v_female: 'మహిళా ఓటర్లు', v_wards: 'వార్డులు',
+      v_booths: 'పోలింగ్ కేంద్రాలు', v_updated: 'ఓటర్ల జాబితా తేదీ', v_pending: 'త్వరలో నవీకరించబడుతుంది',
+      cat_festival: 'పండుగ', cat_scheme: 'ప్రభుత్వ పథకం', cat_notice: 'ప్రకటన', cat_meeting: 'సమావేశం', cat_infrastructure: 'మౌలిక సదుపాయాలు',
+      cat_education: 'విద్య', cat_temple: 'దేవాలయాలు', cat_health: 'ఆరోగ్యం', cat_transport: 'రవాణా', cat_water: 'నీటి సరఫరా', cat_civic: 'పౌర సేవలు'
+    },
+    en: {
+      skip: 'Skip to main content', brand: 'Chintalapadu', brandSub: 'Village Community Portal · 521183', menu: 'Menu',
+      nav_history: 'History', nav_demographics: 'Size & Voters', nav_location: 'Location', nav_updates: 'Latest Updates',
+      nav_events: 'Events', nav_facilities: 'Facilities',
+      sec_history: 'History', sec_demographics: 'Village Size & Voters', sec_location: 'Location',
+      sec_updates: 'Latest Updates', sec_events: 'Events', sec_facilities: 'Facilities',
+      voters: 'Voter Information', landmarks: 'Nearby Places', loadError: 'Could not load content. Please refresh the page.',
+      footer: 'Chintalapadu Gram Panchayat · Chandarlapadu Mandal · NTR District · Andhra Pradesh',
+      footerNote: 'Content is maintained by the village administrators.',
+      empty: 'Nothing to show right now.', all: 'All', viewMap: 'View on Google Maps', moreInfo: 'More info',
+      venue: 'Venue', schedule: 'Schedule', upcoming: 'Upcoming', past: 'Completed',
+      v_total: 'Total voters', v_male: 'Male voters', v_female: 'Female voters', v_wards: 'Wards',
+      v_booths: 'Polling stations', v_updated: 'Electoral roll date', v_pending: 'To be updated',
+      cat_festival: 'Festival', cat_scheme: 'Govt. Scheme', cat_notice: 'Notice', cat_meeting: 'Meeting', cat_infrastructure: 'Infrastructure',
+      cat_education: 'Education', cat_temple: 'Temples', cat_health: 'Health', cat_transport: 'Transport', cat_water: 'Water Supply', cat_civic: 'Civic'
+    }
+  };
+
+  var ALLOWED_CATEGORIES = ['festival', 'scheme', 'notice', 'meeting', 'infrastructure',
+    'education', 'temple', 'health', 'transport', 'water', 'civic'];
+
+  var state = { lang: initialLang(), data: null, facilityFilter: 'all' };
+
+  /* ---------- Helpers ---------- */
+  function initialLang() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (LANGS.indexOf(saved) !== -1) return saved;
+    } catch (e) { /* storage blocked */ }
+    return 'te';
+  }
+
+  function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
+
+  /** Pick the field for the current language, falling back to the other one. */
+  function pick(obj, key) {
+    if (!obj) return '';
+    var other = state.lang === 'te' ? 'en' : 'te';
+    return S.cleanText(obj[key + '_' + state.lang]) || S.cleanText(obj[key + '_' + other]) || S.cleanText(obj[key]);
+  }
+
+  function parseDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(S.cleanText(value));
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+
+  function formatDate(value) {
+    var d = parseDate(value);
+    if (!d) return '';
+    try {
+      return new Intl.DateTimeFormat(state.lang === 'te' ? 'te-IN' : 'en-IN', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    } catch (e) { return d.toDateString(); }
+  }
+
+  function safeCategory(value) {
+    var c = S.cleanText(value).toLowerCase();
+    return ALLOWED_CATEGORIES.indexOf(c) !== -1 ? c : 'notice';
+  }
+
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
+
+  function image(src, alt) {
+    var url = S.safeUrl(src);
+    if (!url) return null;
+    var img = document.createElement('img');
+    img.src = url;
+    img.alt = S.cleanText(alt);
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 640;
+    img.height = 400;
+    return img;
+  }
+
+  function externalLink(href, label, className) {
+    var url = S.safeUrl(href);
+    if (!url) return null;
+    var a = el('a', className || 'btn-link', label);
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    return a;
+  }
+
+  function emptyState(container) { container.appendChild(el('p', 'muted', t('empty'))); }
+
+  function asList(v) { return Array.isArray(v) ? v : []; }
+
+  /* ---------- Renderers ---------- */
+  function renderStatic() {
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (node) { S.safeText(node, t(node.getAttribute('data-i18n'))); });
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
+    });
+    document.title = state.lang === 'te' ? 'చింతలపాడు | గ్రామ సమాచార పోర్టల్' : 'Chintalapadu | Village Community Portal';
+  }
+
+  function renderHero(info) {
+    var v = info.village || {};
+    S.safeText(document.getElementById('hero-title'), pick(v, 'name') || t('brand'));
+    S.safeText(document.getElementById('hero-tagline'), pick(v, 'tagline'));
+    var ul = clear(document.getElementById('hero-stats'));
+    asList(info.demographics && info.demographics.stats).filter(function (s) { return s.highlight; }).slice(0, 4).forEach(function (s) {
+      var li = el('li');
+      li.appendChild(el('strong', null, pick(s, 'value')));
+      li.appendChild(el('span', null, pick(s, 'label')));
+      ul.appendChild(li);
+    });
+  }
+
+  function renderUpdates(updates) {
+    var box = clear(document.getElementById('updates-list'));
+    var items = asList(updates.items).slice().sort(function (a, b) {
+      return (parseDate(b.date) || 0) - (parseDate(a.date) || 0);
+    });
+    if (!items.length) return emptyState(box);
+    items.forEach(function (u) {
+      var cat = safeCategory(u.category);
+      var card = el('article', 'card');
+      var img = image(u.image, pick(u, 'title'));
+      if (img) card.appendChild(img);
+      var body = el('div', 'card-body');
+      var meta = el('div', 'card-meta');
+      meta.appendChild(el('span', 'badge badge-' + cat, t('cat_' + cat)));
+      var time = el('time', null, formatDate(u.date));
+      time.dateTime = S.cleanText(u.date);
+      meta.appendChild(time);
+      body.appendChild(meta);
+      body.appendChild(el('h3', null, pick(u, 'title')));
+      body.appendChild(el('p', 'pre-line', pick(u, 'description')));
+      var link = externalLink(u.link, t('moreInfo'));
+      if (link) body.appendChild(link);
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+  }
+
+  function renderEvents(events) {
+    var box = clear(document.getElementById('events-list'));
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var items = asList(events.items).slice().sort(function (a, b) {
+      return (parseDate(a.date) || 0) - (parseDate(b.date) || 0);
+    });
+    if (!items.length) return emptyState(box);
+    items.forEach(function (ev) {
+      var start = parseDate(ev.date);
+      var end = parseDate(ev.end_date) || start;
+      var isPast = end && end < today;
+      var card = el('article', 'card event-card' + (isPast ? ' is-past' : ''));
+      var img = image(ev.image, pick(ev, 'title'));
+      if (img) card.appendChild(img);
+      var body = el('div', 'card-body');
+      var meta = el('div', 'card-meta');
+      meta.appendChild(el('span', 'badge ' + (isPast ? 'badge-past' : 'badge-upcoming'), t(isPast ? 'past' : 'upcoming')));
+      var dateText = formatDate(ev.date);
+      if (ev.end_date && ev.end_date !== ev.date) dateText += ' – ' + formatDate(ev.end_date);
+      meta.appendChild(el('time', null, dateText));
+      body.appendChild(meta);
+      body.appendChild(el('h3', null, pick(ev, 'title')));
+      body.appendChild(el('p', 'pre-line', pick(ev, 'description')));
+      var venue = pick(ev, 'venue');
+      if (venue) {
+        var vp = el('p', 'venue');
+        vp.appendChild(el('strong', null, t('venue') + ': '));
+        vp.appendChild(document.createTextNode(venue));
+        body.appendChild(vp);
+      }
+      var schedule = asList(ev.schedule);
+      if (schedule.length) {
+        var det = el('details', 'schedule');
+        det.appendChild(el('summary', null, t('schedule')));
+        var ol = el('ol');
+        schedule.forEach(function (s) {
+          var li = el('li');
+          li.appendChild(el('strong', null, pick(s, 'day')));
+          li.appendChild(el('span', null, pick(s, 'text')));
+          ol.appendChild(li);
+        });
+        det.appendChild(ol);
+        body.appendChild(det);
+      }
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+  }
+
+  function renderHistory(info) {
+    var ol = clear(document.getElementById('history-list'));
+    var items = asList(info.history);
+    if (!items.length) return emptyState(ol);
+    items.forEach(function (h) {
+      var li = el('li', 'timeline-item');
+      var era = pick(h, 'era');
+      if (era) li.appendChild(el('span', 'era', era));
+      li.appendChild(el('h3', null, pick(h, 'title')));
+      var img = image(h.image, pick(h, 'title'));
+      if (img) li.appendChild(img);
+      li.appendChild(el('p', 'pre-line', pick(h, 'description')));
+      ol.appendChild(li);
+    });
+  }
+
+  function renderDemographics(info) {
+    var d = info.demographics || {};
+    var grid = clear(document.getElementById('stats-grid'));
+    asList(d.stats).forEach(function (s) {
+      var c = el('div', 'stat');
+      c.appendChild(el('strong', null, pick(s, 'value')));
+      c.appendChild(el('span', null, pick(s, 'label')));
+      grid.appendChild(c);
+    });
+    var vb = clear(document.getElementById('voters-box'));
+    var v = d.voters || {};
+    [['v_total', v.total], ['v_male', v.male], ['v_female', v.female], ['v_wards', v.wards], ['v_booths', v.polling_stations],
+      ['v_updated', v.roll_updated ? formatDate(v.roll_updated) : '']].forEach(function (row) {
+      var c = el('div', 'stat stat-small');
+      var val = S.cleanText(row[1]);
+      c.appendChild(el('strong', val ? null : 'muted', val || t('v_pending')));
+      c.appendChild(el('span', null, t(row[0])));
+      vb.appendChild(c);
+    });
+    S.safeText(document.getElementById('demo-note'), pick(d, 'note'));
+  }
+
+  function renderLocation(info) {
+    var loc = info.location || {};
+    var dl = clear(document.getElementById('location-list'));
+    asList(loc.facts).forEach(function (f) {
+      var row = el('div', 'fact');
+      row.appendChild(el('dt', null, pick(f, 'label')));
+      row.appendChild(el('dd', null, pick(f, 'value')));
+      dl.appendChild(row);
+    });
+    var ul = clear(document.getElementById('landmarks-list'));
+    asList(loc.landmarks).forEach(function (l) {
+      var txt = pick(l, 'name');
+      var dist = S.cleanText(l.distance);
+      ul.appendChild(el('li', null, dist ? txt + ' · ' + dist : txt));
+    });
+    var lat = parseFloat(loc.lat), lng = parseFloat(loc.lng);
+    var frame = document.getElementById('map-frame');
+    if (isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
+      var src = 'https://www.google.com/maps?q=' + lat.toFixed(6) + ',' + lng.toFixed(6) + '&z=14&hl=' + state.lang + '&output=embed';
+      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+    }
+    frame.title = state.lang === 'te' ? 'చింతలపాడు మ్యాప్' : 'Map of Chintalapadu';
+  }
+
+  function renderFacilities(info) {
+    var items = asList(info.facilities);
+    var cats = [];
+    items.forEach(function (f) { var c = safeCategory(f.category); if (cats.indexOf(c) === -1) cats.push(c); });
+
+    var filters = clear(document.getElementById('facility-filters'));
+    ['all'].concat(cats).forEach(function (c) {
+      var b = el('button', 'chip-btn', c === 'all' ? t('all') : t('cat_' + c));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.facilityFilter === c));
+      b.addEventListener('click', function () { state.facilityFilter = c; renderFacilities(info); });
+      filters.appendChild(b);
+    });
+
+    var box = clear(document.getElementById('facilities-list'));
+    var shown = items.filter(function (f) { return state.facilityFilter === 'all' || safeCategory(f.category) === state.facilityFilter; });
+    if (!shown.length) return emptyState(box);
+    shown.forEach(function (f) {
+      var cat = safeCategory(f.category);
+      var card = el('article', 'card');
+      var img = image(f.image, pick(f, 'title'));
+      card.appendChild(img || el('div', 'img-placeholder img-' + cat, t('cat_' + cat)));
+      var body = el('div', 'card-body');
+      body.appendChild(el('span', 'badge badge-' + cat, t('cat_' + cat)));
+      body.appendChild(el('h3', null, pick(f, 'title')));
+      body.appendChild(el('p', 'pre-line', pick(f, 'description')));
+      var link = externalLink(f.map_url, '📍 ' + t('viewMap'));
+      if (link) body.appendChild(link);
+      card.appendChild(body);
+      box.appendChild(card);
+    });
+  }
+
+  function renderAll() {
+    renderStatic();
+    if (!state.data) return;
+    var info = state.data.info;
+    renderHero(info);
+    renderUpdates(state.data.updates);
+    renderEvents(state.data.events);
+    renderHistory(info);
+    renderDemographics(info);
+    renderLocation(info);
+    renderFacilities(info);
+  }
+
+  /* ---------- Language toggle ---------- */
+  function setLang(lang) {
+    if (LANGS.indexOf(lang) === -1 || lang === state.lang) return;
+    state.lang = lang;
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+    renderAll();
+  }
+
+  /* ---------- Data loading ---------- */
+  function getJSON(path) {
+    return fetch(path, { cache: 'no-cache', credentials: 'omit' }).then(function (r) {
+      if (!r.ok) throw new Error(path + ' ' + r.status);
+      return r.json();
+    });
+  }
+
+  function init() {
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+
+    var menuBtn = document.querySelector('.menu-btn');
+    var nav = document.getElementById('site-nav');
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    renderStatic();
+
+    Promise.all([getJSON('data/site-info.json'), getJSON('data/updates.json'), getJSON('data/events.json')])
+      .then(function (res) {
+        state.data = { info: res[0] || {}, updates: res[1] || {}, events: res[2] || {} };
+        renderAll();
+      })
+      .catch(function (err) {
+        console.error(err);
+        document.getElementById('load-error').hidden = false;
+      });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

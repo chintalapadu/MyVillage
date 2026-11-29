@@ -1,0 +1,197 @@
+{
+  "village": {
+    "name_en": "Chintalapadu",
+    "name_te": "చింతలపాడు",
+    "tagline_en": "A farming village of tamarind groves on the Krishna basin — Chandarlapadu Mandal, NTR District, Andhra Pradesh (PIN 521183).",
+    "tagline_te": "కృష్ణా పరీవాహక ప్రాంతంలోని చింత తోపుల వ్యవసాయ గ్రామం — చందర్లపాడు మండలం, ఎన్టీఆర్ జిల్లా, ఆంధ్రప్రదేశ్ (పిన్ 521183)."
+  },
+  "history": [
+    {
+      "era_en": "Origin of the name",
+      "era_te": "పేరు వెనుక చరిత్ర",
+      "title_en": "Village of tamarind trees",
+      "title_te": "చింత చెట్ల గ్రామం",
+      "description_en": "In Telugu, 'Chinta' means tamarind and 'Padu' means a settlement. Local accounts say the village was named after the dense tamarind groves that once surrounded it.",
+      "description_te": "తెలుగులో 'చింత' అంటే చింత చెట్టు, 'పాడు' అంటే నివాస ప్రాంతం లేదా గ్రామం. ఒకప్పుడు గ్రామం చుట్టూ ఉన్న దట్టమైన చింత తోపుల వల్ల ఈ గ్రామానికి చింతలపాడు అనే పేరు వచ్చిందని స్థానికులు చెబుతారు.",
+      "image": ""
+    },
+    {
+      "era_en": "Kakatiya & Zamindari era",
+      "era_te": "కాకతీయ & జమీందారీ కాలం",
+      "title_en": "Ancient roots",
+      "title_te": "పురాతన మూలాలు",
+      "description_en": "Local history traces settlements in the area to the Kakatiya period and later to the Vasireddy Zamindari of Amaravati, which governed much of the Krishna region.",
+      "description_te": "ఈ ప్రాంతంలోని నివాసాలు కాకతీయుల కాలం నాటివని, ఆ తరువాత కృష్ణా ప్రాంతంలో అధిక భాగాన్ని పాలించిన అమరావతి వాసిరెడ్డి జమీందారీ పాలనలో ఉన్నాయని స్థానిక చరిత్ర చెబుతుంది.",
+      "image": ""
+    },
+    {
+      "era_en": "108 Shiva temples legacy",
+      "era_te": "108 శివాలయాల వారసత్వం",
+      "title_en": "Raja Vasireddy Venkatadri Nayudu's Shivalayam",
+      "title_te": "రాజా వాసిరెడ్డి వెంకటాద్రి నాయుడు గారి శివాలయం",
+      "description_en": "Raja Vasireddy Venkatadri Nayudu of Amaravati built 108 Shiva temples across the region — one of them stands in Chintalapadu. He endowed 12 acres of dry land (Devudi Manyam) for the temple's upkeep.",
+      "description_te": "అమరావతి రాజా వాసిరెడ్డి వెంకటాద్రి నాయుడు గారు ఈ ప్రాంతంలో 108 శివాలయాలను నిర్మించారు — వాటిలో ఒకటి చింతలపాడులో ఉంది. ఆలయ నిర్వహణ కోసం ఆయన 12 ఎకరాల మెట్ట భూమిని (దేవుడి మాన్యం) దానం చేశారు.",
+      "image": ""
+    },
+    {
+      "era_en": "1951",
+      "era_te": "1951",
+      "title_en": "Zilla Parishad High School founded",
+      "title_te": "జిల్లా పరిషత్ ఉన్నత పాఠశాల స్థాపన",
+      "description_en": "ZPHS Chintalapadu was established in 1951 and has educated generations of village children.",
+      "description_te": "జి.ప.ఉ.పా. చింతలపాడు 1951లో స్థాపించబడింది. అప్పటి నుండి ఎన్నో తరాల గ్రామ విద్యార్థులకు విద్యను అందిస్తోంది.",
+      "image": "/public/images/zphs.jpg"
+    },
+    {
+      "era_en": "April 2022",
+      "era_te": "ఏప్రిల్ 2022",
+      "title_en": "Part of the new NTR District",
+      "title_te": "కొత్త ఎన్టీఆర్ జిల్లాలో భాగం",
+      "description_en": "Long part of Krishna District through British rule and after Independence, Chintalapadu became part of the newly formed NTR District in April 2022. It lies within the APCRDA capital region.",
+      "description_te": "బ్రిటిష్ పాలనలోనూ, స్వాతంత్ర్యం తరువాత కూడా కృష్ణా జిల్లాలో భాగంగా ఉన్న చింతలపాడు, ఏప్రిల్ 2022లో కొత్తగా ఏర్పడిన ఎన్టీఆర్ జిల్లాలో భాగమైంది. ఇది ఏపీసీఆర్‌డీఏ రాజధాని ప్రాంత పరిధిలో ఉంది.",
+      "image": ""
+    }
+  ],
+  "demographics": {
+    "stats": [
+      { "label_en": "Population (Census 2011)", "label_te": "జనాభా (2011 జనగణన)", "value_en": "4,361", "value_te": "4,361", "highlight": true },
+      { "label_en": "Households", "label_te": "కుటుంబాలు", "value_en": "1,187", "value_te": "1,187", "highlight": true },
+      { "label_en": "Area", "label_te": "విస్తీర్ణం", "value_en": "2,093 ha (20.93 km²)", "value_te": "2,093 హెక్టార్లు (20.93 చ.కి.మీ.)", "highlight": true },
+      { "label_en": "Literacy rate", "label_te": "అక్షరాస్యత", "value_en": "56.07%", "value_te": "56.07%", "highlight": true },
+      { "label_en": "Males / Females", "label_te": "పురుషులు / స్త్రీలు", "value_en": "2,202 / 2,159", "value_te": "2,202 / 2,159", "highlight": false },
+      { "label_en": "Population density", "label_te": "జనసాంద్రత", "value_en": "~208 per km²", "value_te": "చ.కి.మీ.కు ~208", "highlight": false },
+      { "label_en": "Sex ratio (females per 1,000 males)", "label_te": "లింగ నిష్పత్తి (1,000 పురుషులకు స్త్రీలు)", "value_en": "980 (child 0–6: 987)", "value_te": "980 (పిల్లలు 0–6: 987)", "highlight": false },
+      { "label_en": "Literacy (male / female)", "label_te": "అక్షరాస్యత (పురుషులు / స్త్రీలు)", "value_en": "64.44% / 47.53%", "value_te": "64.44% / 47.53%", "highlight": false },
+      { "label_en": "Total workers", "label_te": "మొత్తం శ్రామికులు", "value_en": "2,511 (2,020 main · 491 marginal)", "value_te": "2,511 (2,020 ప్రధాన · 491 ఉపాంత)", "highlight": false },
+      { "label_en": "Agricultural labourers / cultivators", "label_te": "వ్యవసాయ కూలీలు / సాగుదారులు", "value_en": "1,515 / 221", "value_te": "1,515 / 221", "highlight": false },
+      { "label_en": "Main crops", "label_te": "ప్రధాన పంటలు", "value_en": "Paddy, chilli, cotton", "value_te": "వరి, మిరప, పత్తి", "highlight": false }
+    ],
+    "voters": {
+      "total": "",
+      "male": "",
+      "female": "",
+      "wards": "",
+      "polling_stations": "",
+      "roll_updated": ""
+    },
+    "note_en": "Chintalapadu is governed by an elected Sarpanch and ward members under the AP Panchayat Raj Act. Population figures are from Census 2011; voter numbers are updated by the village admin from the latest electoral roll.",
+    "note_te": "చింతలపాడు గ్రామం ఏపీ పంచాయతీ రాజ్ చట్టం ప్రకారం ఎన్నికైన సర్పంచ్ మరియు వార్డు సభ్యులచే పాలించబడుతుంది. జనాభా వివరాలు 2011 జనగణన ప్రకారం; ఓటర్ల సంఖ్యను తాజా ఓటర్ల జాబితా ఆధారంగా గ్రామ నిర్వాహకులు నవీకరిస్తారు."
+  },
+  "location": {
+    "lat": "16.729833",
+    "lng": "80.255942",
+    "facts": [
+      { "label_en": "Gram Panchayat", "label_te": "గ్రామ పంచాయతీ", "value_en": "Chintalapadu (LGD code 589180)", "value_te": "చింతలపాడు (ఎల్‌జీడీ కోడ్ 589180)" },
+      { "label_en": "Mandal", "label_te": "మండలం", "value_en": "Chandarlapadu (16 km from HQ)", "value_te": "చందర్లపాడు (ప్రధాన కేంద్రం నుండి 16 కి.మీ.)" },
+      { "label_en": "Revenue division", "label_te": "రెవెన్యూ డివిజన్", "value_en": "Vijayawada", "value_te": "విజయవాడ" },
+      { "label_en": "District", "label_te": "జిల్లా", "value_en": "NTR District (Krishna District until April 2022)", "value_te": "ఎన్టీఆర్ జిల్లా (ఏప్రిల్ 2022 వరకు కృష్ణా జిల్లా)" },
+      { "label_en": "Region", "label_te": "ప్రాంతం", "value_en": "APCRDA capital region · ~23 km from Amaravati", "value_te": "ఏపీసీఆర్‌డీఏ రాజధాని ప్రాంతం · అమరావతి నుండి ~23 కి.మీ." },
+      { "label_en": "State", "label_te": "రాష్ట్రం", "value_en": "Andhra Pradesh, India", "value_te": "ఆంధ్రప్రదేశ్, భారతదేశం" },
+      { "label_en": "PIN code", "label_te": "పిన్ కోడ్", "value_en": "521183", "value_te": "521183" },
+      { "label_en": "STD code / Vehicle reg.", "label_te": "ఎస్‌టీడీ కోడ్ / వాహన రిజిస్ట్రేషన్", "value_en": "08678 / AP-16", "value_te": "08678 / AP-16" },
+      { "label_en": "Coordinates", "label_te": "అక్షాంశ రేఖాంశాలు", "value_en": "16.729833° N, 80.255942° E", "value_te": "16.729833° ఉ, 80.255942° తూ" }
+    ],
+    "landmarks": [
+      { "name_en": "Thotaravulapadu", "name_te": "తోటరావులపాడు", "distance": "2.2 km" },
+      { "name_en": "Krishna River", "name_te": "కృష్ణా నది", "distance": "~7 km" },
+      { "name_en": "Chandarlapadu", "name_te": "చందర్లపాడు", "distance": "16 km" },
+      { "name_en": "Amaravati", "name_te": "అమరావతి", "distance": "~23 km" },
+      { "name_en": "Kanchikacherla", "name_te": "కంచికచర్ల", "distance": "" },
+      { "name_en": "Nandigama", "name_te": "నందిగామ", "distance": "" },
+      { "name_en": "Jaggayyapeta", "name_te": "జగ్గయ్యపేట", "distance": "47 km" },
+      { "name_en": "Vijayawada", "name_te": "విజయవాడ", "distance": "" }
+    ]
+  },
+  "facilities": [
+    {
+      "category": "education",
+      "title_en": "ZPHS Chintalapadu",
+      "title_te": "జిల్లా పరిషత్ ఉన్నత పాఠశాల, చింతలపాడు",
+      "description_en": "Established in 1951. Telugu-medium high school (Grades 6–10) with a library of about 5,000 books and a playground.",
+      "description_te": "1951లో స్థాపించబడింది. తెలుగు మాధ్యమ ఉన్నత పాఠశాల (6–10 తరగతులు), సుమారు 5,000 పుస్తకాల గ్రంథాలయం మరియు ఆట స్థలం ఉన్నాయి.",
+      "image": "/public/images/zphs.jpg",
+      "map_url": "https://maps.app.goo.gl/L2X1bfduikU49ebD9"
+    },
+    {
+      "category": "education",
+      "title_en": "Primary schools (MPPS)",
+      "title_te": "ప్రాథమిక పాఠశాలలు (మం.ప.ప్రా.పా.)",
+      "description_en": "Several Mandal Parishad Primary Schools serve the village wards.",
+      "description_te": "గ్రామంలోని వార్డులలో అనేక మండల పరిషత్ ప్రాథమిక పాఠశాలలు ఉన్నాయి.",
+      "image": "",
+      "map_url": ""
+    },
+    {
+      "category": "education",
+      "title_en": "Private schools & junior college",
+      "title_te": "ప్రైవేట్ పాఠశాలలు & జూనియర్ కళాశాల",
+      "description_en": "Vivekananda UPS, Brilliants Public UPS and Sri Vani Vidyaniketan. D.V.R. Ruthvik Memorial Junior College offers Intermediate education.",
+      "description_te": "వివేకానంద యూపీఎస్, బ్రిలియంట్స్ పబ్లిక్ యూపీఎస్, శ్రీ వాణి విద్యానికేతన్. డి.వి.ఆర్. రుత్విక్ మెమోరియల్ జూనియర్ కళాశాలలో ఇంటర్మీడియట్ విద్య అందుబాటులో ఉంది.",
+      "image": "",
+      "map_url": ""
+    },
+    {
+      "category": "temple",
+      "title_en": "Sri Nukalamma Ammavari Temple",
+      "title_te": "శ్రీ నూకాలమ్మ అమ్మవారి ఆలయం",
+      "description_en": "The temple began about 90 years ago in Kandukuri Thimmaiah's cattle shed. The sacred Nukanamma Bavi (well) is on its north-east side. Venue of the annual 5-day Jatara.",
+      "description_te": "సుమారు 90 సంవత్సరాల క్రితం కందుకూరి తిమ్మయ్య గారి పశువుల పాకలో ఈ ఆలయం ప్రారంభమైంది. ఆలయానికి ఈశాన్య దిశలో పవిత్రమైన నూకానమ్మ బావి ఉంది. ప్రతి సంవత్సరం 5 రోజుల జాతర ఇక్కడ జరుగుతుంది.",
+      "image": "/public/images/nukalamma-temple.jpg",
+      "map_url": "https://maps.app.goo.gl/FBgmXVFEsFVaiPJp7"
+    },
+    {
+      "category": "temple",
+      "title_en": "Ancient Shivalayam",
+      "title_te": "పురాతన శివాలయం",
+      "description_en": "One of the 108 Shiva temples built by Raja Vasireddy Venkatadri Nayudu, with a rare brown-hued Spatika (crystal) Lingam.",
+      "description_te": "రాజా వాసిరెడ్డి వెంకటాద్రి నాయుడు గారు నిర్మించిన 108 శివాలయాలలో ఒకటి. ఇక్కడ అరుదైన గోధుమ రంగు స్ఫటిక లింగం ఉంది.",
+      "image": "",
+      "map_url": ""
+    },
+    {
+      "category": "temple",
+      "title_en": "Sri Ramalayam & Anjaneya Swamy Temple",
+      "title_te": "శ్రీ రామాలయం & ఆంజనేయ స్వామి ఆలయం",
+      "description_en": "Built and maintained by the Suryadevara family.",
+      "description_te": "సూర్యదేవర వంశస్థులచే నిర్మించబడి, నిర్వహించబడుతున్నాయి.",
+      "image": "",
+      "map_url": ""
+    },
+    {
+      "category": "health",
+      "title_en": "Village Health Centre",
+      "title_te": "గ్రామ ఆరోగ్య కేంద్రం",
+      "description_en": "Primary care at the village health sub-centre/clinic. The nearest Primary Health Centre (PHC) is at Chandarlapadu.",
+      "description_te": "గ్రామ ఆరోగ్య ఉప కేంద్రం/క్లినిక్‌లో ప్రాథమిక వైద్యం అందుతుంది. సమీప ప్రాథమిక ఆరోగ్య కేంద్రం (పీహెచ్‌సీ) చందర్లపాడులో ఉంది.",
+      "image": "",
+      "map_url": "https://maps.app.goo.gl/SxQZtYyZJobxrQM88"
+    },
+    {
+      "category": "civic",
+      "title_en": "Gram Panchayat Office",
+      "title_te": "గ్రామ పంచాయతీ కార్యాలయం",
+      "description_en": "Office of the Sarpanch and Panchayat Secretary — certificates, house tax, welfare scheme applications and grievances.",
+      "description_te": "సర్పంచ్ మరియు పంచాయతీ కార్యదర్శి కార్యాలయం — ధృవపత్రాలు, ఇంటి పన్ను, సంక్షేమ పథకాల దరఖాస్తులు మరియు ఫిర్యాదులు.",
+      "image": "",
+      "map_url": "https://maps.app.goo.gl/amGtuNqgREqsbLSd7"
+    },
+    {
+      "category": "transport",
+      "title_en": "Chintalapadu Bus Stand",
+      "title_te": "చింతలపాడు బస్టాండ్",
+      "description_en": "RTC buses and auto-rickshaws to Chandarlapadu, Kanchikacherla and Vijayawada. Commuters have asked for better shelter maintenance, posted bus timings and road upgrades.",
+      "description_te": "చందర్లపాడు, కంచికచర్ల, విజయవాడలకు ఆర్టీసీ బస్సులు మరియు ఆటోలు అందుబాటులో ఉన్నాయి. మెరుగైన షెల్టర్ నిర్వహణ, బస్సు సమయాల పట్టిక, రహదారి అభివృద్ధి అవసరమని ప్రయాణికులు కోరుతున్నారు.",
+      "image": "",
+      "map_url": ""
+    },
+    {
+      "category": "water",
+      "title_en": "Drinking water supply",
+      "title_te": "తాగునీటి సరఫరా",
+      "description_en": "Supplied through village overhead tanks, supported by the nearby Krishna River basin.",
+      "description_te": "గ్రామంలోని ఓవర్‌హెడ్ ట్యాంకుల ద్వారా నీటి సరఫరా జరుగుతుంది; సమీపంలోని కృష్ణా నది పరీవాహక ప్రాంతం దీనికి ఆధారం.",
+      "image": "",
+      "map_url": ""
+    }
+  ]
+}
