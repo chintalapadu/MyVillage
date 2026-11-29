@@ -78,8 +78,8 @@
     "note_te": "చింతలపాడు గ్రామం ఏపీ పంచాయతీ రాజ్ చట్టం ప్రకారం ఎన్నికైన సర్పంచ్ మరియు వార్డు సభ్యులచే పాలించబడుతుంది. జనాభా వివరాలు 2011 జనగణన ప్రకారం; ఓటర్ల సంఖ్యను తాజా ఓటర్ల జాబితా ఆధారంగా గ్రామ నిర్వాహకులు నవీకరిస్తారు."
   },
   "location": {
-    "lat": "16.729833",
-    "lng": "80.255942",
+    "lat": "16.6572476",
+    "lng": "80.2769774",
     "facts": [
       { "label_en": "Gram Panchayat", "label_te": "గ్రామ పంచాయతీ", "value_en": "Chintalapadu (LGD code 589180)", "value_te": "చింతలపాడు (ఎల్‌జీడీ కోడ్ 589180)" },
       { "label_en": "Mandal", "label_te": "మండలం", "value_en": "Chandarlapadu (16 km from HQ)", "value_te": "చందర్లపాడు (ప్రధాన కేంద్రం నుండి 16 కి.మీ.)" },
@@ -89,7 +89,7 @@
       { "label_en": "State", "label_te": "రాష్ట్రం", "value_en": "Andhra Pradesh, India", "value_te": "ఆంధ్రప్రదేశ్, భారతదేశం" },
       { "label_en": "PIN code", "label_te": "పిన్ కోడ్", "value_en": "521183", "value_te": "521183" },
       { "label_en": "STD code / Vehicle reg.", "label_te": "ఎస్‌టీడీ కోడ్ / వాహన రిజిస్ట్రేషన్", "value_en": "08678 / AP-16", "value_te": "08678 / AP-16" },
-      { "label_en": "Coordinates", "label_te": "అక్షాంశ రేఖాంశాలు", "value_en": "16.729833° N, 80.255942° E", "value_te": "16.729833° ఉ, 80.255942° తూ" }
+      { "label_en": "Coordinates", "label_te": "అక్షాంశ రేఖాంశాలు", "value_en": "16.657248° N, 80.276977° E", "value_te": "16.657248° ఉ, 80.276977° తూ" }
     ],
     "landmarks": [
       { "name_en": "Thotaravulapadu", "name_te": "తోటరావులపాడు", "distance": "2.2 km" },
