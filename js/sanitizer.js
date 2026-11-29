@@ -28,15 +28,17 @@
   }
 
   /**
-   * Allow only https:// URLs and site-relative paths (/public/..., public/...).
+   * Allow only https:// URLs and local paths under public/ (returned relative).
    * Rejects javascript:, data:, vbscript:, protocol-relative //host, etc.
    * Returns '' when the URL is not allowed.
    */
   function safeUrl(value) {
     var url = cleanText(value);
     if (!url) return '';
-    if (/^\/(?!\/)[\w\-./%]+$/.test(url)) return url;          // /public/images/a.jpg
-    if (/^public\/[\w\-./%]+$/.test(url)) return '/' + url;    // public/images/a.jpg
+    // Local images: /public/... or public/... -> relative "public/..." so the
+    // site works at a domain root AND under a sub-path (e.g. GitHub Pages).
+    var local = /^\/?(public\/[\w\-./%]+)$/.exec(url);
+    if (local && local[1].indexOf('..') === -1) return local[1];
     try {
       var u = new URL(url);
       if (u.protocol === 'https:') return u.href;

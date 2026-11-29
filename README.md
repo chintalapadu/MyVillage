@@ -81,7 +81,7 @@ Then open http://localhost:3000. Opening `index.html` directly won't work, becau
 1. Go to https://dash.cloudflare.com, sign up for free, then **Workers & Pages → Create → Pages → Connect to Git**.
 2. Authorize GitHub and select `MyVillage`.
 3. Set **Framework preset** to *None*, leave **Build command** empty, and set **Build output directory** to `/`.
-4. Click **Save and Deploy**. The site goes live at `chintalapadu-portal.pages.dev`.
+4. Click **Save and Deploy**. The site goes live at `myvillage.pages.dev` (or the project name you choose).
 
 ### Netlify
 1. Go to https://app.netlify.com, then **Add new site → Import an existing project → GitHub**, and pick the repo.
