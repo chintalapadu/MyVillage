@@ -37,8 +37,16 @@
     if (!url) return '';
     // Local images: /public/... or public/... -> relative "public/..." so the
     // site works at a domain root AND under a sub-path (e.g. GitHub Pages).
-    var local = /^\/?(public\/[\w\-./%]+)$/.exec(url);
-    if (local && local[1].indexOf('..') === -1) return local[1];
+    // File names may contain spaces, brackets or Telugu letters (uploads from
+    // phones), so each path segment is percent-encoded instead of rejected.
+    var local = /^\/?(public\/[^"'<>\\?#]+)$/.exec(url);
+    if (local && local[1].indexOf('..') === -1) {
+      return local[1].split('/').map(function (seg) {
+        var plain = seg;
+        try { plain = decodeURIComponent(seg); } catch (e) { /* keep as typed */ }
+        return encodeURIComponent(plain);
+      }).join('/');
+    }
     try {
       var u = new URL(url);
       if (u.protocol === 'https:') return u.href;
