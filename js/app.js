@@ -17,7 +17,7 @@
       skip: 'ప్రధాన విషయానికి వెళ్ళండి', brand: 'చింతలపాడు', brandSub: 'గ్రామ సమాచార పోర్టల్ · 521183', menu: 'మెనూ',
       nav_history: 'చరిత్ర', nav_demographics: 'విస్తీర్ణం & ఓటర్లు', nav_location: 'ఉనికి', nav_updates: 'తాజా సమాచారం',
       nav_events: 'కార్యక్రమాలు', nav_facilities: 'సౌకర్యాలు', nav_gallery: 'గ్యాలరీ', sec_gallery: 'ఫోటో గ్యాలరీ',
-      slideshow: 'స్లైడ్‌షో ▶', photoOf: 'ఫోటో',
+      slideshow: 'స్లైడ్‌షో ▶', photoOf: 'ఫోటో', viewPhoto: 'పూర్తి ఫోటో చూడండి',
       sec_history: 'చరిత్ర', sec_demographics: 'గ్రామ విస్తీర్ణం & ఓటర్లు', sec_location: 'ఉనికి / ప్రదేశం',
       sec_updates: 'తాజా సమాచారం', sec_events: 'కార్యక్రమాలు', sec_facilities: 'సౌకర్యాలు',
       voters: 'ఓటర్ల సమాచారం', landmarks: 'సమీప ప్రదేశాలు', loadError: 'సమాచారం లోడ్ కాలేదు. దయచేసి పేజీని రిఫ్రెష్ చేయండి.',
@@ -34,7 +34,7 @@
       skip: 'Skip to main content', brand: 'Chintalapadu', brandSub: 'Village Community Portal · 521183', menu: 'Menu',
       nav_history: 'History', nav_demographics: 'Size & Voters', nav_location: 'Location', nav_updates: 'Latest Updates',
       nav_events: 'Events', nav_facilities: 'Facilities', nav_gallery: 'Gallery', sec_gallery: 'Photo Gallery',
-      slideshow: 'Slideshow ▶', photoOf: 'Photo',
+      slideshow: 'Slideshow ▶', photoOf: 'Photo', viewPhoto: 'View full photo',
       sec_history: 'History', sec_demographics: 'Village Size & Voters', sec_location: 'Location',
       sec_updates: 'Latest Updates', sec_events: 'Events', sec_facilities: 'Facilities',
       voters: 'Voter Information', landmarks: 'Nearby Places', loadError: 'Could not load content. Please refresh the page.',
@@ -147,12 +147,13 @@
     var items = asList(updates.items).slice().sort(function (a, b) {
       return (parseDate(b.date) || 0) - (parseDate(a.date) || 0);
     });
+    var photos = photoSet();
     if (!items.length) return emptyState(box);
     items.forEach(function (u) {
       var cat = safeCategory(u.category);
       var card = el('article', 'card');
       var img = image(u.image, pick(u, 'title'));
-      if (img) card.appendChild(img);
+      if (img) card.appendChild(zoomable(img, photos, u.image, pick(u, 'title'), u.date));
       var body = el('div', 'card-body');
       var meta = el('div', 'card-meta');
       meta.appendChild(el('span', 'badge badge-' + cat, t('cat_' + cat)));
@@ -175,6 +176,7 @@
     var items = asList(events.items).slice().sort(function (a, b) {
       return (parseDate(a.date) || 0) - (parseDate(b.date) || 0);
     });
+    var photos = photoSet();
     if (!items.length) return emptyState(box);
     items.forEach(function (ev) {
       var start = parseDate(ev.date);
@@ -182,7 +184,7 @@
       var isPast = end && end < today;
       var card = el('article', 'card event-card' + (isPast ? ' is-past' : ''));
       var img = image(ev.image, pick(ev, 'title'));
-      if (img) card.appendChild(img);
+      if (img) card.appendChild(zoomable(img, photos, ev.image, pick(ev, 'title'), ev.date));
       var body = el('div', 'card-body');
       var meta = el('div', 'card-meta');
       meta.appendChild(el('span', 'badge ' + (isPast ? 'badge-past' : 'badge-upcoming'), t(isPast ? 'past' : 'upcoming')));
@@ -221,6 +223,7 @@
   function renderHistory(info) {
     var ol = clear(document.getElementById('history-list'));
     var items = asList(info.history);
+    var photos = photoSet();
     if (!items.length) return emptyState(ol);
     items.forEach(function (h) {
       var li = el('li', 'timeline-item');
@@ -228,7 +231,7 @@
       if (era) li.appendChild(el('span', 'era', era));
       li.appendChild(el('h3', null, pick(h, 'title')));
       var img = image(h.image, pick(h, 'title'));
-      if (img) li.appendChild(img);
+      if (img) li.appendChild(zoomable(img, photos, h.image, pick(h, 'title'), ''));
       li.appendChild(el('p', 'pre-line', pick(h, 'description')));
       ol.appendChild(li);
     });
@@ -297,11 +300,12 @@
     var box = clear(document.getElementById('facilities-list'));
     var shown = items.filter(function (f) { return state.facilityFilter === 'all' || safeCategory(f.category) === state.facilityFilter; });
     if (!shown.length) return emptyState(box);
+    var photos = photoSet();
     shown.forEach(function (f) {
       var cat = safeCategory(f.category);
       var card = el('article', 'card');
       var img = image(f.image, pick(f, 'title'));
-      card.appendChild(img || el('div', 'img-placeholder img-' + cat, t('cat_' + cat)));
+      card.appendChild(img ? zoomable(img, photos, f.image, pick(f, 'title'), '') : el('div', 'img-placeholder img-' + cat, t('cat_' + cat)));
       var body = el('div', 'card-body');
       body.appendChild(el('span', 'badge badge-' + cat, t('cat_' + cat)));
       body.appendChild(el('h3', null, pick(f, 'title')));
@@ -328,7 +332,27 @@
   }
 
   /* ---------- Gallery + slideshow viewer ---------- */
-  var gallery = { items: [], index: 0, timer: null };
+  var gallery = { items: [], index: 0, timer: null, list: [] };
+
+  /** Photo set for one section, filled while its cards render. */
+  function photoSet() { return []; }
+
+  /**
+   * Make a card image open full-size in the viewer. The whole section's
+   * photos are one set, so the user can swipe to the next card's photo.
+   */
+  function zoomable(img, set, src, caption, date) {
+    var i = set.length;
+    set.push({ src: S.safeUrl(src), caption: caption, date: date });
+    img.classList.add('zoomable');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', (caption ? caption + ' – ' : '') + t('viewPhoto'));
+    function open() { openViewer(set, i, false); }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    return img;
+  }
 
   function renderGallery(data) {
     var grid = clear(document.getElementById('gallery-grid'));
@@ -345,31 +369,36 @@
       img.width = 400; img.height = 300;
       btn.appendChild(img);
       if (caption) btn.appendChild(el('span', 'gallery-cap', caption));
-      btn.addEventListener('click', function () { openLightbox(i, false); });
+      btn.addEventListener('click', function () { openViewer(galleryList(), i, false); });
       grid.appendChild(btn);
     });
     if (document.getElementById('lightbox').open) showSlide(gallery.index);
   }
 
+  function galleryList() {
+    return gallery.items.map(function (g) { return { src: S.safeUrl(g.image), caption: pick(g, 'caption'), date: g.date }; });
+  }
+
   function showSlide(i) {
-    var n = gallery.items.length;
+    var n = gallery.list.length;
     if (!n) return;
     gallery.index = (i + n) % n;
-    var g = gallery.items[gallery.index];
+    var g = gallery.list[gallery.index];
     var img = document.getElementById('lb-img');
-    img.src = S.safeUrl(g.image);
-    img.alt = pick(g, 'caption');
-    var cap = pick(g, 'caption');
+    img.src = g.src;
+    img.alt = g.caption || '';
+    var cap = g.caption;
     var date = formatDate(g.date);
     S.safeText(document.getElementById('lb-caption'), [cap, date].filter(Boolean).join(' · '));
     S.safeText(document.getElementById('lb-count'), (gallery.index + 1) + ' / ' + n);
     // Preload the next photo so the slideshow feels instant.
-    var next = gallery.items[(gallery.index + 1) % n];
-    if (next) { var pre = new Image(); pre.src = S.safeUrl(next.image); }
+    var next = gallery.list[(gallery.index + 1) % n];
+    if (next && n > 1) { var pre = new Image(); pre.src = next.src; }
   }
 
   function setPlaying(on) {
     clearInterval(gallery.timer);
+    if (gallery.list.length < 2) on = false;
     gallery.timer = on ? setInterval(function () { showSlide(gallery.index + 1); }, 4000) : null;
     var b = document.getElementById('lb-play');
     b.setAttribute('aria-pressed', String(on));
@@ -377,8 +406,12 @@
     b.setAttribute('aria-label', on ? 'Pause' : 'Play');
   }
 
-  function openLightbox(i, autoplay) {
+  function openViewer(list, i, autoplay) {
     var dlg = document.getElementById('lightbox');
+    gallery.list = list.filter(function (p) { return p.src; });
+    if (!gallery.list.length) return;
+    var single = gallery.list.length < 2;
+    ['lb-prev', 'lb-next', 'lb-play', 'lb-count'].forEach(function (id) { document.getElementById(id).hidden = single; });
     showSlide(i);
     if (!dlg.open) dlg.showModal();
     setPlaying(!!autoplay);
@@ -386,7 +419,7 @@
 
   function initLightbox() {
     var dlg = document.getElementById('lightbox');
-    document.getElementById('gallery-play').addEventListener('click', function () { openLightbox(0, true); });
+    document.getElementById('gallery-play').addEventListener('click', function () { openViewer(galleryList(), 0, true); });
     document.getElementById('lb-prev').addEventListener('click', function () { setPlaying(false); showSlide(gallery.index - 1); });
     document.getElementById('lb-next').addEventListener('click', function () { setPlaying(false); showSlide(gallery.index + 1); });
     document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
