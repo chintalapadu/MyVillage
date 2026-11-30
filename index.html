@@ -42,11 +42,12 @@
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <div class="container">
         <ul>
+          <li><a href="#updates" data-i18n="nav_updates">తాజా సమాచారం</a></li>
+          <li><a href="#events" data-i18n="nav_events">కార్యక్రమాలు</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">గ్యాలరీ</a></li>
           <li><a href="#history" data-i18n="nav_history">చరిత్ర</a></li>
           <li><a href="#demographics" data-i18n="nav_demographics">విస్తీర్ణం & ఓటర్లు</a></li>
           <li><a href="#location" data-i18n="nav_location">ఉనికి</a></li>
-          <li><a href="#updates" data-i18n="nav_updates">తాజా సమాచారం</a></li>
-          <li><a href="#events" data-i18n="nav_events">కార్యక్రమాలు</a></li>
           <li><a href="#facilities" data-i18n="nav_facilities">సౌకర్యాలు</a></li>
         </ul>
       </div>
@@ -75,6 +76,16 @@
       <div class="container">
         <h2 data-i18n="sec_events">కార్యక్రమాలు</h2>
         <div id="events-list" class="card-list"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="sec_gallery">గ్యాలరీ</h2>
+          <button type="button" id="gallery-play" class="btn" data-i18n="slideshow">స్లైడ్‌షో ▶</button>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
       </div>
     </section>
 
@@ -119,6 +130,20 @@
       </div>
     </section>
   </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+    <div class="lb-top">
+      <span id="lb-count" class="lb-count"></span>
+      <button type="button" class="lb-btn" id="lb-play" aria-pressed="false">▶</button>
+      <button type="button" class="lb-btn" id="lb-close" aria-label="Close">✕</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" class="lb-btn lb-nav" id="lb-prev" aria-label="Previous">‹</button>
+      <img id="lb-img" alt="">
+      <button type="button" class="lb-btn lb-nav" id="lb-next" aria-label="Next">›</button>
+    </div>
+    <p id="lb-caption" class="lb-caption"></p>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">

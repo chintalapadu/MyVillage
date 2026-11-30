@@ -16,7 +16,8 @@
     te: {
       skip: 'ప్రధాన విషయానికి వెళ్ళండి', brand: 'చింతలపాడు', brandSub: 'గ్రామ సమాచార పోర్టల్ · 521183', menu: 'మెనూ',
       nav_history: 'చరిత్ర', nav_demographics: 'విస్తీర్ణం & ఓటర్లు', nav_location: 'ఉనికి', nav_updates: 'తాజా సమాచారం',
-      nav_events: 'కార్యక్రమాలు', nav_facilities: 'సౌకర్యాలు',
+      nav_events: 'కార్యక్రమాలు', nav_facilities: 'సౌకర్యాలు', nav_gallery: 'గ్యాలరీ', sec_gallery: 'ఫోటో గ్యాలరీ',
+      slideshow: 'స్లైడ్‌షో ▶', photoOf: 'ఫోటో',
       sec_history: 'చరిత్ర', sec_demographics: 'గ్రామ విస్తీర్ణం & ఓటర్లు', sec_location: 'ఉనికి / ప్రదేశం',
       sec_updates: 'తాజా సమాచారం', sec_events: 'కార్యక్రమాలు', sec_facilities: 'సౌకర్యాలు',
       voters: 'ఓటర్ల సమాచారం', landmarks: 'సమీప ప్రదేశాలు', loadError: 'సమాచారం లోడ్ కాలేదు. దయచేసి పేజీని రిఫ్రెష్ చేయండి.',
@@ -32,7 +33,8 @@
     en: {
       skip: 'Skip to main content', brand: 'Chintalapadu', brandSub: 'Village Community Portal · 521183', menu: 'Menu',
       nav_history: 'History', nav_demographics: 'Size & Voters', nav_location: 'Location', nav_updates: 'Latest Updates',
-      nav_events: 'Events', nav_facilities: 'Facilities',
+      nav_events: 'Events', nav_facilities: 'Facilities', nav_gallery: 'Gallery', sec_gallery: 'Photo Gallery',
+      slideshow: 'Slideshow ▶', photoOf: 'Photo',
       sec_history: 'History', sec_demographics: 'Village Size & Voters', sec_location: 'Location',
       sec_updates: 'Latest Updates', sec_events: 'Events', sec_facilities: 'Facilities',
       voters: 'Voter Information', landmarks: 'Nearby Places', loadError: 'Could not load content. Please refresh the page.',
@@ -322,6 +324,129 @@
     renderDemographics(info);
     renderLocation(info);
     renderFacilities(info);
+    renderGallery(state.data.gallery);
+  }
+
+  /* ---------- Gallery + slideshow viewer ---------- */
+  var gallery = { items: [], index: 0, timer: null };
+
+  function renderGallery(data) {
+    var grid = clear(document.getElementById('gallery-grid'));
+    gallery.items = asList(data && data.items).filter(function (g) { return S.safeUrl(g.image); })
+      .sort(function (a, b) { return (parseDate(b.date) || 0) - (parseDate(a.date) || 0); });
+    document.getElementById('gallery-play').hidden = !gallery.items.length;
+    if (!gallery.items.length) return emptyState(grid);
+    gallery.items.forEach(function (g, i) {
+      var btn = el('button', 'gallery-item');
+      btn.type = 'button';
+      var caption = pick(g, 'caption');
+      btn.setAttribute('aria-label', caption || t('photoOf') + ' ' + (i + 1));
+      var img = image(g.image, caption);
+      img.width = 400; img.height = 300;
+      btn.appendChild(img);
+      if (caption) btn.appendChild(el('span', 'gallery-cap', caption));
+      btn.addEventListener('click', function () { openLightbox(i, false); });
+      grid.appendChild(btn);
+    });
+    if (document.getElementById('lightbox').open) showSlide(gallery.index);
+  }
+
+  function showSlide(i) {
+    var n = gallery.items.length;
+    if (!n) return;
+    gallery.index = (i + n) % n;
+    var g = gallery.items[gallery.index];
+    var img = document.getElementById('lb-img');
+    img.src = S.safeUrl(g.image);
+    img.alt = pick(g, 'caption');
+    var cap = pick(g, 'caption');
+    var date = formatDate(g.date);
+    S.safeText(document.getElementById('lb-caption'), [cap, date].filter(Boolean).join(' · '));
+    S.safeText(document.getElementById('lb-count'), (gallery.index + 1) + ' / ' + n);
+    // Preload the next photo so the slideshow feels instant.
+    var next = gallery.items[(gallery.index + 1) % n];
+    if (next) { var pre = new Image(); pre.src = S.safeUrl(next.image); }
+  }
+
+  function setPlaying(on) {
+    clearInterval(gallery.timer);
+    gallery.timer = on ? setInterval(function () { showSlide(gallery.index + 1); }, 4000) : null;
+    var b = document.getElementById('lb-play');
+    b.setAttribute('aria-pressed', String(on));
+    b.textContent = on ? '❚❚' : '▶';
+    b.setAttribute('aria-label', on ? 'Pause' : 'Play');
+  }
+
+  function openLightbox(i, autoplay) {
+    var dlg = document.getElementById('lightbox');
+    showSlide(i);
+    if (!dlg.open) dlg.showModal();
+    setPlaying(!!autoplay);
+  }
+
+  function initLightbox() {
+    var dlg = document.getElementById('lightbox');
+    document.getElementById('gallery-play').addEventListener('click', function () { openLightbox(0, true); });
+    document.getElementById('lb-prev').addEventListener('click', function () { setPlaying(false); showSlide(gallery.index - 1); });
+    document.getElementById('lb-next').addEventListener('click', function () { setPlaying(false); showSlide(gallery.index + 1); });
+    document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+    document.getElementById('lb-play').addEventListener('click', function () { setPlaying(!gallery.timer); });
+    dlg.addEventListener('close', function () { setPlaying(false); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { setPlaying(false); showSlide(gallery.index + 1); }
+      if (e.key === 'ArrowLeft') { setPlaying(false); showSlide(gallery.index - 1); }
+    });
+    var startX = null;
+    dlg.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) { setPlaying(false); showSlide(gallery.index + (dx < 0 ? 1 : -1)); }
+      startX = null;
+    });
+  }
+
+  /* ---------- Active menu highlighting ---------- */
+  function setActiveNav(id, flash) {
+    document.querySelectorAll('.site-nav a').forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (flash) {
+      var sec = document.getElementById(id);
+      if (sec) { sec.classList.remove('flash'); void sec.offsetWidth; sec.classList.add('flash'); }
+    }
+  }
+
+  function initScrollSpy() {
+    var links = document.querySelectorAll('.site-nav a');
+    var sections = [];
+    links.forEach(function (a) {
+      var s = document.getElementById(a.getAttribute('href').slice(1));
+      if (s) sections.push(s);
+      a.addEventListener('click', function () { lockUntil = Date.now() + 1200; setActiveNav(s && s.id, true); });
+    });
+    var lockUntil = 0;
+    function update() {
+
+      if (Date.now() < lockUntil) return; // keep the clicked item highlighted while smooth-scrolling
+      var line = 140; // just below the sticky header
+      var current = null;
+      sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s.id; });
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections[sections.length - 1].id;
+      setActiveNav(current, false);
+    }
+    // Cheap (8 sections), so run directly; a short throttle avoids work on every pixel.
+    var last = 0, trailing = null;
+    window.addEventListener('scroll', function () {
+      var now = Date.now();
+      clearTimeout(trailing);
+      if (now - last > 100) { last = now; update(); }
+      trailing = setTimeout(update, 120);
+    }, { passive: true });
+    if (location.hash) setActiveNav(location.hash.slice(1), true); else update();
   }
 
   /* ---------- Language toggle ---------- */
@@ -357,9 +482,13 @@
 
     renderStatic();
 
-    Promise.all([getJSON('data/site-info.json'), getJSON('data/updates.json'), getJSON('data/events.json')])
+    initLightbox();
+    initScrollSpy();
+
+    Promise.all([getJSON('data/site-info.json'), getJSON('data/updates.json'), getJSON('data/events.json'),
+      getJSON('data/gallery.json').catch(function () { return { items: [] }; })])
       .then(function (res) {
-        state.data = { info: res[0] || {}, updates: res[1] || {}, events: res[2] || {} };
+        state.data = { info: res[0] || {}, updates: res[1] || {}, events: res[2] || {}, gallery: res[3] || {} };
         renderAll();
       })
       .catch(function (err) {

@@ -71,6 +71,23 @@ content:
               - { name: text_en, label: "Programme (English)", type: string }
               - { name: text_te, label: "కార్యక్రమం (తెలుగు)", type: string }
 
+  # ---------------------------------------------------------------- Gallery
+  - name: gallery
+    label: "Photo Gallery / ఫోటో గ్యాలరీ"
+    type: file
+    path: data/gallery.json
+    format: json
+    fields:
+      - name: items
+        label: "Photos / ఫోటోలు"
+        type: object
+        list: true
+        fields:
+          - { name: image, label: "Photo / ఫోటో", type: image, required: true }
+          - { name: caption_en, label: "Caption (English)", type: string, pattern: { regex: "^[^<>]*$", message: "< and > are not allowed" } }
+          - { name: caption_te, label: "వివరణ (తెలుగు)", type: string, pattern: { regex: "^[^<>]*$", message: "< మరియు > అనుమతించబడవు" } }
+          - { name: date, label: "Date / తేదీ", type: date, options: { format: yyyy-MM-dd } }
+
   # -------------------------------------------------------------- Site info
   - name: site-info
     label: "Village Info / గ్రామ సమాచారం"
@@ -131,8 +148,8 @@ content:
         label: "Location / ఉనికి"
         type: object
         fields:
-          - { name: lat, label: "Latitude (map)", type: string, required: true, pattern: { regex: "^-?\\d{1,2}(\\.\\d+)?$", message: "Number like 16.729833" } }
-          - { name: lng, label: "Longitude (map)", type: string, required: true, pattern: { regex: "^-?\\d{1,3}(\\.\\d+)?$", message: "Number like 80.255942" } }
+          - { name: lat, label: "Latitude (map)", type: string, required: true, pattern: { regex: "^-?\\d{1,2}(\\.\\d+)?$", message: "Number like 16.657248" } }
+          - { name: lng, label: "Longitude (map)", type: string, required: true, pattern: { regex: "^-?\\d{1,3}(\\.\\d+)?$", message: "Number like 80.276977" } }
           - name: facts
             label: "Details / వివరాలు"
             type: object

@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "image": "/public/images/nukalamma-temple.jpg",
+      "caption_en": "Sri Nukalamma Ammavari Temple",
+      "caption_te": "శ్రీ నూకాలమ్మ అమ్మవారి ఆలయం",
+      "date": "2026-11-29"
+    },
+    {
+      "image": "/public/images/zphs.jpg",
+      "caption_en": "ZPHS Chintalapadu (est. 1951)",
+      "caption_te": "జిల్లా పరిషత్ ఉన్నత పాఠశాల, చింతలపాడు (1951)",
+      "date": "2026-11-28"
+    }
+  ]
+}
