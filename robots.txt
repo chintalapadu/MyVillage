@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myvillage.chintalapadu521183.workers.dev/sitemap.xml

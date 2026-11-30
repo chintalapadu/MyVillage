@@ -126,7 +126,7 @@
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
     });
-    document.title = state.lang === 'te' ? 'చింతలపాడు | గ్రామ సమాచార పోర్టల్' : 'Chintalapadu | Village Community Portal';
+    document.title = state.lang === 'te' ? 'చింతలపాడు గ్రామం (Chintalapadu) – చందర్లపాడు మండలం, ఎన్టీఆర్ జిల్లా' : 'Chintalapadu Village (చింతలపాడు) – Chandarlapadu Mandal, NTR District, AP 521183';
   }
 
   function renderHero(info) {
